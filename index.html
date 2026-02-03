@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Be My Valentine 💕</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(135deg,#ffd6e8,#ffeef6);
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 40px 50px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    text-align: center;
+    position: relative;
+    max-width: 350px;
+  }
+
+  .cat {
+    font-size: 70px;
+  }
+
+  h2 {
+    margin: 20px 0 30px;
+    font-weight: 600;
+  }
+
+  .btns {
+    position: relative;
+    height: 90px;
+  }
+
+  button {
+    border: none;
+    cursor: pointer;
+  }
+
+  #yes {
+    background: #ff2e63;
+    color: white;
+    padding: 15px 55px;
+    font-size: 22px;
+    border-radius: 40px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    transition: 0.2s;
+  }
+
+  #yes:hover {
+    transform: scale(1.1);
+  }
+
+  #no {
+  position: absolute;
+  background: #ffcc00;
+  padding: 8px 18px;
+  font-size: 16px;
+  border-radius: 20px;
+  color: #555;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  transition: 0.15s;
+}
+
+#no:hover {
+  transform: scale(1.1);
+}
+
+
+  #love {
+    display: none;
+    font-size: 45px;
+    color: #ff2e63;
+    animation: pop .5s ease;
+  }
+
+  @keyframes pop {
+    from {transform: scale(0);}
+    to {transform: scale(1);}
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <div class="cat">🐱💗</div>
+  <h2>Will you be my valentine?</h2>
+
+  <div class="btns">
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+  </div>
+
+  <p style="font-size:12px;color:gray;margin-top:15px;">
+    “No” seems a bit shy 😜
+  </p>
+</div>
+
+<h1 id="love">I LOVE YOU 💕</h1>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const love = document.getElementById("love");
+const card = document.getElementById("card");
+
+// make NO run away
+function moveNo() {
+  const cardRect = card.getBoundingClientRect();
+
+  const x = Math.random() * (cardRect.width - 60);
+  const y = Math.random() * 60;
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("touchstart", moveNo); // mobile support
+
+// YES clicked
+yesBtn.onclick = () => {
+  card.style.display = "none";
+  love.style.display = "block";
+};
+</script>
+
+</body>
+</html>
